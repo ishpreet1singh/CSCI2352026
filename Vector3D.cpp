@@ -36,7 +36,7 @@ void Vector3D::setZ(double z) {
 }
 
 double Vector3D::calculateMagnitude() const {
-    return sqrt(x_ * x_ + y_ * y_ + z_ * z_); //The Euclidean magnitude (length) of the vector: sqrt(x^2 + y^2 +z^2) 
+    return std::sqrt(x_ * x_ + y_ * y_ + z_ * z_); //The Euclidean magnitude (length) of the vector: sqrt(x^2 + y^2 +z^2) 
 }
 
 void Vector3D::normalize() {
@@ -50,10 +50,7 @@ void Vector3D::normalize() {
 }
 
 
-void Vector3D::display() const { //display
-    std::cout << "Vector["   //values to 2
-//decimal places) with a newline at the end
-              << (int)(getX() * 100) / 100.0 << ", "
-              << (int)(getY() * 100) / 100.0 << ", "
-              << (int)(getZ() * 100) / 100.0 << "]\n";
+void Vector3D::display() const {
+    std::cout << std::fixed << std::setprecision(2); // integer value representing the number of digits after the decimal
+    std::cout << "Vector[" << x_ << ", " << y_ << ", " << z_ << "]" << std::endl;
 }
